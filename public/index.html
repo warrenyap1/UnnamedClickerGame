@@ -6,16 +6,31 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>something idk</title>
     <link rel="stylesheet" href="styles/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <div id="shopTab">Shop</div>
-    <div id="number">Thingies: </div>
-    <div id="buttons"><button type="button" id="mainClick">Click</button><button type="button" id="introProgressButton"></button></div>
-    <div id="devText"></div>
-    
+    <div id="clicker">
+        <div id="number">
+            Thingies:
+        </div> 
+        <div id="buttons">
+            <button type="button" id="mainClick">Click</button>
+            <button type="button" id="uiButton"></button>
+        </div>
+    </div>
 
-<script src="scripts/jquery.min.js" crossorigin="anonymous"></script>
+    <div id="mainFeed">
+        <div id="feedText"></div>
+    </div>
+    <div id="shopTab">
+        <h2 id="shopTitle"></h2>
+        <table id="shopTable"></table>
+    </div>
+    
+    <script src="scripts/jquery.min.js" crossorigin="anonymous"></script>
     <script src="scripts/script.js"></script>
 </body>
 </html>
