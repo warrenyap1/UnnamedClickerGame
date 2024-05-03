@@ -24,9 +24,31 @@ let uiArray = [
     }}
 ];
 
+//initial values for shop items
+
+//stuff for autoClickers
+let numAutoClickers = 0;
+let numClickBoosters = 0;
+let autoClickerInterval = setInterval(() => {}, null);
+let autoClickerCost = 5;
+
+//list of shop items
 let shopItems = [
-    {name: "Auto clicker", initialCost: 10, owned: 0}
+    {name: "Auto clicker", initialCost: 5, ID: "autoClicker", effect: function(){
+        if (count >= autoClickerCost){
+            count -= autoClickerCost;
+            clearInterval(autoClickerInterval);
+            numAutoClickers += 1;
+            autoClickerInterval = setInterval(() => {
+                count += numAutoClickers;
+            }, 10000 / (numClickBoosters + 1));
+            autoClickerCost += 5;
+            $("#autoClicker").empty().text(autoClickerCost);
+        }
+
+    }}
 ];
+
 
 $( () => {
     $("#uiButton")[0].style.display = "none";
@@ -51,9 +73,8 @@ $("#uiButton").on("click", () => {
     let cost = uiArray[uiProgress].cost;
     if (count >= cost){
         count -= cost;
-        if (count < uiArray[uiProgress+1].cost){
-            $("#uiButton")[0].style.display = "none";
-        }
+        $("#feedText").text(uiArray[uiProgress].replyText + "\n")
+        $("#uiButton")[0].style.display = "none";
         uiArray[uiProgress].effect();
         uiProgress += 1;
         if (uiProgress >= uiArray.length){
@@ -68,10 +89,13 @@ const updateCount = setInterval(() => {
 }, 100);
 
 function populateShop(item){
+    //add button to shop
     let name = shopItems[item].name;
     let cost = shopItems[item].initialCost;
-    let newRow = `<tr><td><button type="button" cost=${cost}>${cost}</button>${name}</td></tr>`
+    let id = shopItems[item].ID;
+    let newRow = `<tr><td><button type="button" id="${id}" cost=${cost}>${cost}</button>${name}</td></tr>`
     $("#shopTable").append(newRow);
 
-    $("#feedText").text(uiArray[uiProgress].replyText + "\n")
+    //add functionality to button
+    $(`#${id}`).on("click", shopItems[item].effect);
 }
