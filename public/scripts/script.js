@@ -1,5 +1,6 @@
 let count = 0;
-let inIntro = true;
+
+let buttonHidden = true;
 
 let uiProgress = 0;
 let uiArray = [
@@ -20,20 +21,33 @@ let uiArray = [
     
     //has an actual effect now
     {text: "Can I get something else?", cost: 10, replyText: "Fine, fine. How's this?", effect(){
-        $("body").addClass("postFont");
+        populateShop(1);
     }}
 ];
 
 //initial values for shop items
 
+//stuff for clickBoosters
+let numClickMutipliers = 1;
+let clickMutiplierCost = 5;
+
 //stuff for autoClickers
 let numAutoClickers = 0;
-let numClickBoosters = 0;
+let numAutoBoosters = 0;
 let autoClickerInterval = setInterval(() => {}, null);
 let autoClickerCost = 5;
 
 //list of shop items
 let shopItems = [
+    {name: "Click Multiplier", initialCost: 5, ID: "clickMutiplier", effect: function(){
+        if (count >= clickMutiplierCost){
+            count -= clickMutiplierCost;
+            numClickMutipliers += 1;
+            clickMutiplierCost += 5;
+            $("#clickMutiplier").empty().text(clickMutiplierCost);
+        }
+    }},
+
     {name: "Auto clicker", initialCost: 5, ID: "autoClicker", effect: function(){
         if (count >= autoClickerCost){
             count -= autoClickerCost;
@@ -41,7 +55,7 @@ let shopItems = [
             numAutoClickers += 1;
             autoClickerInterval = setInterval(() => {
                 count += numAutoClickers;
-            }, 10000 / (numClickBoosters + 1));
+            }, 10000 / (numAutoBoosters + 1));
             autoClickerCost += 5;
             $("#autoClicker").empty().text(autoClickerCost);
         }
@@ -55,37 +69,43 @@ $( () => {
 });
 
 $("#mainClick").on("click", () => {
-    count += 1;
-    if (inIntro){
-        checkProgress();
-    }
+    count += numClickMutipliers;
 });
 
-function checkProgress(){
-    if (count >= uiArray[uiProgress].cost){
-        let currProgress = uiArray[uiProgress];
+
+//runs once when 
+function showButton(){
+    if (count >= 5){
+        $("#uiButtonText").text(uiArray[0].text);
         $("#uiButton")[0].style.display = "block";
-        $("#uiButton").text(`${currProgress.text}`);
+        $("#uiButton").text(uiArray[0].cost); 
+        buttonHidden = false;
     }
 }
 
 $("#uiButton").on("click", () => {
     let cost = uiArray[uiProgress].cost;
     if (count >= cost){
-        count -= cost;
-        $("#feedText").text(uiArray[uiProgress].replyText + "\n")
-        $("#uiButton")[0].style.display = "none";
+        
+        //operations related to this increment
         uiArray[uiProgress].effect();
+        count -= cost;
+        $("#feedText").text(uiArray[uiProgress].replyText + "\n");
+
+        //updating text for next increment
         uiProgress += 1;
-        if (uiProgress >= uiArray.length){
-            inIntro = false;
-        }
+        $("#uiButtonText").text(uiArray[uiProgress].text);
+        $("#uiButton")[0].style.display = "block";
+        $("#uiButton").text(uiArray[uiProgress].cost); 
     }
 });
 
 //update count ten times per second
 const updateCount = setInterval(() => {
     $("#number").empty().text("Thingies: " + count);
+    if (buttonHidden){
+        showButton();
+    }
 }, 100);
 
 function populateShop(item){
