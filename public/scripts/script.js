@@ -3,7 +3,7 @@ let count = 10000;
 let buttonHidden = true;
 
 let uiProgress = 0;
-let uiArray = [
+const uiArray = [
     //font update
     {text: "UI Update", replyText: "", cost: 5, effect(){
         $("body").addClass("postFont");
@@ -43,7 +43,7 @@ let uiArray = [
     {text: "Okay...", cost: 30, replyText: "There!", effect(){
         let combatButton = `<div><button type="button" class="postFont" id="combatButton">Fight!</button></div>`
         $("#clicker").append(combatButton);
-        $("#combatButton").on("click", initiateCombat()); //this is defined in combat.js
+        $("#combatButton").on("click", initiateCombat); //this is defined in combat.js
     }}
 ];
 
@@ -68,7 +68,7 @@ function updateAutoClicker(){
 }
 
 //list of shop items
-let shopItems = [
+const shopItems = [
     {itemName: "Click Multiplier", initialCost: 5, ID: "clickMutiplier", effect: function(){
         if (count >= clickMutiplierCost){
             count -= clickMutiplierCost;

@@ -113,24 +113,74 @@ const enemies = [
 
 //health things
 let maxHealth = 40;
-let health = 40;
+let playerHealth = 40;
 let atk = 10;
 let def = 5;
 let critChance = 0.05;
 let critDamage = 0.50;
 
+
+maxHealth = 300;
+
+atk = 50;
+def = 50;
+ critChance = 0.60;
+ critDamage = 1.5;
+
 let combatProwess = 0;
 function updateProwess(){
-    combatProwess = ((critChance * critDamage) * atk + atk) + (health/10);
+    combatProwess = ((critChance * critDamage) * atk + atk) + (maxHealth/10) + def;
     console.log(combatProwess);
 }
 updateProwess();
 
 function updateHealthBar() {
-    $("#healthbarText").text(`${health}/${maxHealth}`)
-    $("#healthbarFill").css("width", health/maxHealth * 100 + "%");
+    $("#healthbarText").text(`${playerHealth}/${maxHealth}`)
+    $("#healthbarFill").css("width", playerHealth/maxHealth * 100 + "%");
 }
 
 function initiateCombat(){
+    //selecting enemy
+    let enemyRNG = Math.floor((combatProwess - 15)/12 + (Math.random() * 4) - 2);
+    console.log(enemyRNG);
+
+    if (enemyRNG < 0){
+        enemyRNG = Math.floor(Math.random() * 3);
+    }else if(enemyRNG > enemies.length - 1){
+        enemyRNG = enemies.length - 1 - Math.floor(Math.random() * 3);
+    }
+
+    let thisEnemy = enemies[enemyRNG];
+    console.log(thisEnemy);
+
+    //initial state
+    let currEnemyHealth = thisEnemy.health;
+
+    $("#feedText").text(thisEnemy.description);
+    $("#enemyHealth").text(`${currEnemyHealth}/${thisEnemy.health}`)
+
+    while (currEnemyHealth > 0 && playerHealth > 0){
+        playerAction();
+
+        enemyAction();
+    }
+
     
 }
+
+function enemyAction(){
+
+}
+
+function playerAction(){
+
+}
+
+console.log('First log message');
+
+// 1 second wait
+setTimeout(function(){
+  console.log('Third log message - after 1 second');
+}, 1000);
+
+console.log('Second log message');
