@@ -1,4 +1,4 @@
-let count = 0;
+let count = 10000;
 
 let buttonHidden = true;
 
@@ -16,12 +16,12 @@ let uiArray = [
     }},
     {text: "What's that for?", cost: 5, replyText: "This.", effect(){
         $("#shopTitle").text("Shop");
-        populateShop(0);
+        populateShop(1);
     }},
     
     //has an actual effect now
     {text: "Can I get something else?", cost: 10, replyText: "Fine, fine. How's this?", effect(){
-        populateShop(1);
+        populateShop(2);
     }}
 ];
 
@@ -33,9 +33,17 @@ let clickMutiplierCost = 5;
 
 //stuff for autoClickers
 let numAutoClickers = 0;
-let numAutoBoosters = 0;
+let numAutoMultiplier = 0;
 let autoClickerInterval = setInterval(() => {}, null);
 let autoClickerCost = 5;
+let autoMultiplierCost = 30;
+
+function updateAutoClicker(){
+    clearInterval(autoClickerInterval);
+    autoClickerInterval = setInterval(() => {
+        count += numAutoClickers;
+    }, 10000 / (numAutoMultiplier + 1));
+}
 
 //list of shop items
 let shopItems = [
@@ -51,21 +59,29 @@ let shopItems = [
     {name: "Auto clicker", initialCost: 5, ID: "autoClicker", effect: function(){
         if (count >= autoClickerCost){
             count -= autoClickerCost;
-            clearInterval(autoClickerInterval);
             numAutoClickers += 1;
-            autoClickerInterval = setInterval(() => {
-                count += numAutoClickers;
-            }, 10000 / (numAutoBoosters + 1));
             autoClickerCost += 5;
+            updateAutoClicker();
             $("#autoClicker").empty().text(autoClickerCost);
         }
 
-    }}
+    }},
+
+    {name: "Auto Multiplier", initialCost: 30, ID: "autoMultiplier", effect: function(){
+        if (count >= autoMultiplierCost){
+            count -= autoMultiplierCost;
+            numAutoMultiplier += 1;
+            autoMultiplierCost += 15;
+            updateAutoClicker();
+            $("#autoMultiplier").empty().text(autoMultiplierCost);
+        }
+
+    }},
 ];
 
 
 $( () => {
-    $("#uiButton")[0].style.display = "none";
+    $("#uiButton").css("display", "none");
 });
 
 $("#mainClick").on("click", () => {
@@ -77,7 +93,7 @@ $("#mainClick").on("click", () => {
 function showButton(){
     if (count >= 5){
         $("#uiButtonText").text(uiArray[0].text);
-        $("#uiButton")[0].style.display = "block";
+        $("#uiButton").css("display", "block");
         $("#uiButton").text(uiArray[0].cost); 
         buttonHidden = false;
     }
@@ -94,9 +110,15 @@ $("#uiButton").on("click", () => {
 
         //updating text for next increment
         uiProgress += 1;
-        $("#uiButtonText").text(uiArray[uiProgress].text);
-        $("#uiButton")[0].style.display = "block";
-        $("#uiButton").text(uiArray[uiProgress].cost); 
+        let next = uiArray[uiProgress];
+        if (next != null){
+            $("#uiButtonText").text(uiArray[uiProgress].text);
+            $("#uiButton")[0].style.display = "block";
+            $("#uiButton").text(uiArray[uiProgress].cost); 
+        }else{
+            $("#uiButtonText").css("display", "none");
+            $("#uiButton").css("display", "none");
+        }
     }
 });
 
