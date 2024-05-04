@@ -56,3 +56,29 @@ button{
     margin-right: 5px;
     margin-bottom: 5px;
 }
+
+/* combat system things */
+#enemy{
+    height: 650px;
+}
+
+#healthbar{
+    position: relative;
+    border: 2px solid gray;
+    width: 100%;
+    height: 20px;
+    font-size: small;
+    text-align: center;
+}
+
+#healthbarFill{
+    height: inherit;
+    background-color: rgb(87, 255, 87);
+}
+
+#healthbarText{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}

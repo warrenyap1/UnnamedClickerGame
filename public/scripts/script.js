@@ -4,23 +4,37 @@ let buttonHidden = true;
 
 let uiProgress = 0;
 let uiArray = [
+    //font update
     {text: "UI Update", replyText: "", cost: 5, effect(){
         $("body").addClass("postFont");
         $("button").addClass("postFont");
     }},
 
+    //UI borders
     {text: "Is that all?", replyText: "Nope.", cost: 5, effect(){
         $("#clicker").addClass("borders");
         $("#mainFeed").addClass("borders");
         $("#shopTab").addClass("borders");
     }},
+
+    //adds click multiplier to shop
     {text: "What's that for?", cost: 5, replyText: "This.", effect(){
         $("#shopTitle").text("Shop");
-        populateShop(1);
+        populateShop(0);
     }},
     
-    //has an actual effect now
+    //adds autoclicker to shop
     {text: "Can I get something else?", cost: 10, replyText: "Fine, fine. How's this?", effect(){
+        populateShop(1);
+    }},
+
+    //adds health bar
+    {text: "It... doesn't do anything.", cost: 20, replyText: "Oops, wrong one.", effect(){
+        $("#healthbar").css("display", "block");
+        updateHealthBar();
+    }},
+
+    {text: "But what's that bar for, then?", cost: 30, replyText: "One sec...", effect(){
         populateShop(2);
     }}
 ];
@@ -75,13 +89,14 @@ let shopItems = [
             updateAutoClicker();
             $("#autoMultiplier").empty().text(autoMultiplierCost);
         }
-
     }},
 ];
 
 
+//hides things that need to be hidden on page load
 $( () => {
     $("#uiButton").css("display", "none");
+    $("#healthbar").css("display", "none");
 });
 
 $("#mainClick").on("click", () => {
@@ -141,3 +156,13 @@ function populateShop(item){
     //add functionality to button
     $(`#${id}`).on("click", shopItems[item].effect);
 }
+
+//combat things
+let maxHealth = 100;
+let health = 50;
+
+function updateHealthBar() {
+    $("#healthbarText").text(`${health}/${maxHealth}`)
+    $("#healthbarFill").css("width", health/maxHealth * 100 + "%");
+}
+updateHealthBar();
