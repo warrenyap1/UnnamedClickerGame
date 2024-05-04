@@ -34,8 +34,16 @@ let uiArray = [
         updateHealthBar();
     }},
 
+    //adds auto multiplier to shop
     {text: "But what's that bar for, then?", cost: 30, replyText: "One sec...", effect(){
         populateShop(2);
+    }},
+
+    //adds button to fight something
+    {text: "Okay...", cost: 30, replyText: "There!", effect(){
+        let combatButton = `<div><button type="button" class="postFont" id="combatButton">Fight!</button></div>`
+        $("#clicker").append(combatButton);
+        $("#combatButton").on("click", initiateCombat()); //this is defined in combat.js
     }}
 ];
 
@@ -61,7 +69,7 @@ function updateAutoClicker(){
 
 //list of shop items
 let shopItems = [
-    {name: "Click Multiplier", initialCost: 5, ID: "clickMutiplier", effect: function(){
+    {itemName: "Click Multiplier", initialCost: 5, ID: "clickMutiplier", effect: function(){
         if (count >= clickMutiplierCost){
             count -= clickMutiplierCost;
             numClickMutipliers += 1;
@@ -70,7 +78,7 @@ let shopItems = [
         }
     }},
 
-    {name: "Auto clicker", initialCost: 5, ID: "autoClicker", effect: function(){
+    {itemName: "Auto clicker", initialCost: 5, ID: "autoClicker", effect: function(){
         if (count >= autoClickerCost){
             count -= autoClickerCost;
             numAutoClickers += 1;
@@ -81,7 +89,7 @@ let shopItems = [
 
     }},
 
-    {name: "Auto Multiplier", initialCost: 30, ID: "autoMultiplier", effect: function(){
+    {itemName: "Auto Multiplier", initialCost: 30, ID: "autoMultiplier", effect: function(){
         if (count >= autoMultiplierCost){
             count -= autoMultiplierCost;
             numAutoMultiplier += 1;
@@ -89,7 +97,7 @@ let shopItems = [
             updateAutoClicker();
             $("#autoMultiplier").empty().text(autoMultiplierCost);
         }
-    }},
+    }}
 ];
 
 
@@ -147,22 +155,12 @@ const updateCount = setInterval(() => {
 
 function populateShop(item){
     //add button to shop
-    let name = shopItems[item].name;
+    let itemName = shopItems[item].itemName;
     let cost = shopItems[item].initialCost;
     let id = shopItems[item].ID;
-    let newRow = `<tr><td><button type="button" id="${id}" cost=${cost}>${cost}</button>${name}</td></tr>`
+    let newRow = `<tr><td><button type="button" id="${id}" cost=${cost}>${cost}</button>${itemName}</td></tr>`
     $("#shopTable").append(newRow);
 
     //add functionality to button
     $(`#${id}`).on("click", shopItems[item].effect);
 }
-
-//combat things
-let maxHealth = 100;
-let health = 50;
-
-function updateHealthBar() {
-    $("#healthbarText").text(`${health}/${maxHealth}`)
-    $("#healthbarFill").css("width", health/maxHealth * 100 + "%");
-}
-updateHealthBar();

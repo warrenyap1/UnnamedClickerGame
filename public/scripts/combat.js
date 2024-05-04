@@ -1,0 +1,136 @@
+const enemies = [
+    {enemyName: "Tree", atk: 0, health: 15,
+        description: "An inanimate object. Better not lose this one.",
+        victoryText: "The tree topples from your mighty blows.",
+        lossText: "????????"
+    },
+    {enemyName: "Giant Rat", atk: 5, health: 30,
+        description: "A rat infesting dungeons and sewers.",
+        victoryText: "The grotesque thing scurries off.",
+        lossText: "Seems a rodent was too much for you."
+    },
+    {enemyName: "Goblin Grunt", atk: 6, health: 20,
+        description: "A small, agile creature armed with a crude dagger.",
+        victoryText: "The goblin drops its weapon and begs for your mercy.",
+        lossText: "You were no match for the goblin's swift strikes."
+    },
+    {enemyName: "Dark Imp", atk: 7, health: 15,
+        description: "A mischievous creatures casting minor curses and hexes.",
+        victoryText: "The imp dissipates into a puff of smoke.",
+        lossText: "The imp cackles at your loss."
+    },
+    {enemyName: "Skeleton Minion", atk: 7, health: 25,
+        description: "Undead warriors armed with rusty swords and shields.",
+        victoryText: "It collapses into a heap of bones. You wonder what was holding it together.",
+        lossText: "You just got boned."
+    },
+    {enemyName: "Zombie", atk: 6, health: 50,
+        description: "Mindless undead, slow but sturdy and relentless.",
+        victoryText: "The zombie collapses to the ground, motionless once again.",
+        lossText: "You join the zombie in its undead...ness."
+    },
+    {enemyName: "Crazed Cultist", atk: 8, health: 100,
+        description: "A fanatics wielding a sacrificial dagger and dark magic.",
+        victoryText: "The cultist falls to the ground, defeated.",
+        lossText: "The cultist doesn't even deem you a worthy sacrifice."
+    },
+    {enemyName: "Dire Wolf", atk: 9, health: 110,
+        description: "Larger and more aggressive than an ordinary wolf.",
+        victoryText: "The wolf lets out a final howl before collapsing.",
+        lossText: "The wolf overwhelms you with their ferocity."
+    },
+    {enemyName: "Swamp Slime", atk: 7, health: 170,
+        description: "An large, ooze-like creature lurking in murky waters, corroding anything it touches.",
+        victoryText: "The slime dissolves into a puddle of goo. Gross.",
+        lossText: "The slime's toxins prove to be too much."
+    },
+    {enemyName: "Bandit Thug", atk: 8, health: 180,
+        description: "An outlaw skilled in melee combat and ambush tactics.",
+        victoryText: "The bandit flees, dropping some loot behind him.",
+        lossText: "Miraculously, you didn't get robbed. Ouch, though."
+    },
+    {enemyName: "Giant Spiderling", atk: 10, health: 200,
+        description: "A venomous spider, child of the Broodmother.",
+        victoryText: "The arachnid twitches and stops moving.",
+        lossText: "The spider's aggressive attacks made you into its prey."
+    },
+    {enemyName: "Orc Warlord", atk: 20, health: 300,
+        description: "A fierce warrior leading an army, armed with massive axes and plate armor.",
+        victoryText: "The warlord falls to his knees in respect as his minions scatter.",
+        lossText: "The overwhelming strength of the orc crushes you."
+    },
+    {enemyName: "Lich Sorcerer", atk: 30, health: 350,
+        description: "A powerful necromancer who has achieved undeath, casting devastating spells.",
+        victoryText: "The lich's phylactery shatters, ending its dark reign.",
+        lossText: "You are consumed by sorcerer's dark magic."
+    },
+    {enemyName: "Broodmother", atk: 40, health: 300,
+        description: "A colossal spider that sees you as nothing more than an inconvenience.",
+        victoryText: "It underestimated your ability.",
+        lossText: "You're not even a snack."
+    },
+    {enemyName: "Demon Lord", atk: 35, health: 400,
+        description: "An infernal entity commanding legions of lesser demons, capable of corrupting souls.",
+        victoryText: "The Demon Lord's essence fades into the abyss, freeing the land from its tyranny.",
+        lossText: "Your soul is torn apart by the malevolent presence of the Demon Lord."
+    },
+    {enemyName: "Wyvern", atk: 28, health: 450,
+        description: "A winged reptiles resembling a dragons, known for its agility and lightning-fast strikes.",
+        victoryText: "The Wyvern crashes to the ground, defeated, its wings shattered.",
+        lossText: "The Wyvern's speed overwhelms your defenses."
+    },
+    {enemyName: "Elder Treant", atk: 35, health: 600,
+        description: "An ancient sentient tree with immense strength and control over plant life.",
+        victoryText: "The Elder Treant returns to the earth, its ancient spirit at peace.",
+        lossText: "The Elder Treant's roots entangle you, drawing you into the earth."
+    },
+    {enemyName: "Golem Guardian", atk: 35, health: 600,
+        description: "Constructs of stone or metal, nearly invulnerable to conventional weapons.",
+        victoryText: "The Golem Guardian collapses into a pile of rubble, its purpose fulfilled.",
+        lossText: "Your attacks barely scratch the surface of the Golem Guardian's impenetrable armor."
+    },
+    {enemyName: "Ancient Dragon", atk: 50, health: 500,
+        description: "A majestic and fearsome beast with mastery over fire and ice.",
+        victoryText: "The Ancient Dragon roars one last time before its collapse shakes the earth.",
+        lossText: "The scorching flames and biting cold consume you."
+    },
+    {enemyName: "Vampire Lord", atk: 60, health: 600,
+        description: "A cunning and charismatic undead aristocrat, adept in both combat and manipulation.",
+        victoryText: "The Vampire Lord's reign of terror comes to an end as it crumbles to dust.",
+        lossText: "You are drained of your life essence by the Vampire Lord's unholy powers."
+    },
+    {enemyName: "Elemental Titan", atk: 70, health: 800,
+        description: "A massive being embodying the raw forces of nature, difficult to defeat.",
+        victoryText: "The Elemental Titan disperses into the elements, restoring balance to the world.",
+        lossText: "You are crushed under the weight of the giant's elemental fury."
+    },
+    {enemyName: "Behemoth", atk: 100, health: 1000,
+        description: "A gigantic creature roaming remote wilderness areas, causing widespread destruction.",
+        victoryText: "The Behemoth falls to the ground with a mighty roar, its rampage ended.",
+        lossText: "Your efforts to stop the Behemoth are futile against its immense power."
+    }
+];
+
+//health things
+let maxHealth = 40;
+let health = 40;
+let atk = 10;
+let def = 5;
+let critChance = 0.05;
+let critDamage = 0.50;
+
+let combatProwess = 0;
+function updateProwess(){
+    combatProwess = ((critChance * critDamage) * atk + atk) + (health/10);
+    console.log(combatProwess);
+}
+updateProwess();
+
+function updateHealthBar() {
+    $("#healthbarText").text(`${health}/${maxHealth}`)
+    $("#healthbarFill").css("width", health/maxHealth * 100 + "%");
+}
+
+function initiateCombat(){
+    
+}
