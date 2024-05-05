@@ -152,13 +152,14 @@ function updateEnemyHealth(){
 
 let fightInterval;
 let inCombat = false;
+let enemyRNG;
 function initiateCombat(){
     if (inCombat){
         return;
     }
     inCombat = true;
     //selecting enemy
-    let enemyRNG = Math.round((combatProwess/4 - 2) + (Math.random() * 4) - 2);
+    enemyRNG = Math.round((combatProwess/4 - 2) + (Math.random() * 4) - 2);
     console.log(enemyRNG);
 
     if (enemyRNG < 0){
@@ -232,7 +233,6 @@ function enemyAction(){
     $("#actionText").css("color", "black");
     $("#actionText").css("text-align", "right");
 
-
     //calculate damage
     let range = (Math.random() * (thisEnemy.atk * 0.2)) - (thisEnemy.atk * 0.1);
     let damage = Math.round(thisEnemy.atk + range) - def;
@@ -255,8 +255,41 @@ function victory(){
     inCombat = false;
     clearInterval(fightInterval);
 
-    //reward
-    let loot = Math.random();
+    //random drops
+    let randDrop = false;
+    let randDropMsg = "";
+    if (Math.random() < Math.pow(enemyRNG/20, 2)){
+        randDrop = true;
+        moreRng = Math.floor(Math.random() * 21);
+        if (moreRng <= 5){ //0 - 5
+            atk += 1;
+            randDropMsg = "+1 ATK";
+            updateStats();
+        }else if (moreRng <= 11){ //6 - 11
+            def += 1;
+            randDropMsg = "+1 DEF";
+        }else if (moreRng <= 14){ //12 - 14
+            atk += 2;
+            randDropMsg = "+2 ATK";
+            updateStats();
+        }else if (moreRng <= 17){ //15 - 17
+            def += 2;
+            randDropMsg = "+2 DEF";
+            updateStats();
+        }else if (moreRng <= 19){ //18 - 19
+            atk += 3;
+            randDropMsg = "+3 ATK";
+            updateStats();
+        }else if (moreRng <= 21){ //20 - 21
+            def += 3;
+            randDropMsg = "+3 DEF";
+            updateStats();
+        }else{                      //22
+            critDamage += 0.10;
+            randDropMsg = "10% CRIT Damage";
+            updateStats();
+        }
+    }
 
     $("#flavorText").text(thisEnemy.victoryText);
 
@@ -274,6 +307,9 @@ function victory(){
         updateHealthBar();
 
         $("#actionText").text(`You won ${shardReward} shards.`);
+        if (randDrop){
+            $("#actionText").append(`You also found ${randDropMsg}.`);
+        }
         shards += shardReward;
     }, 1100);
 }
