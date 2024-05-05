@@ -23,16 +23,15 @@ const uiArray = [
         populateShop(0);
     }},
     
-    //adds autoclicker to shop
+    //adds health bar
     {text: "Can I get something else?", cost: 10, replyText: "Fine, fine. How's this?", effect(){
-        populateShop(1);
+        $(".healthbar").css("display", "block");
+        updateHealthBar();
     }},
 
-    //adds health bar
+    //adds autoclicker to shop
     {text: "It... doesn't do anything.", cost: 20, replyText: "Oops, wrong one.", effect(){
-        $(".healthbar").css("display", "block");
-        
-        updateHealthBar();
+        populateShop(1);
     }},
 
     //adds auto multiplier to shop
@@ -46,6 +45,19 @@ const uiArray = [
         $("#enemy").addClass("borders");
         $("#clicker").append(combatButton);
         $("#combatButton").on("click", initiateCombat); //this is defined in combat.js
+    }},
+
+    //atk boost shop
+    {text: "Ouch.", cost: 70, replyText: "Yeah, yeah, I know what you're going to say.", effect(){
+        populateShop(3);
+    }},
+
+    {text: "That's it?", cost: 70, replyText: "Jeez, give me a second!", effect(){
+        populateShop(4);
+    }},
+
+    {text: "That's better.", cost: 70, replyText: "Nice to see I'm being appreciated.", effect(){
+        populateShop(5);
     }}
 ];
 
@@ -61,6 +73,13 @@ let numAutoMultiplier = 0;
 let autoClickerInterval = setInterval(() => {}, null);
 let autoClickerCost = 5;
 let autoMultiplierCost = 30;
+
+//combat things
+let atkIncreaseCost = 30;
+let defIncreaseCost = 30;
+let critRateIncreaseCost = 100;
+let critDamageIncreaseCost = 200;
+let healthIncreaseCost = 50;
 
 function updateAutoClicker(){
     clearInterval(autoClickerInterval);
@@ -91,17 +110,75 @@ const shopItems = [
 
     }},
 
-    {itemName: "Auto Multiplier", initialCost: 30, ID: "autoMultiplier", effect: function(){
+    {itemName: "Auto Multiplier", initialCost: 100, ID: "autoMultiplier", effect: function(){
         if (shards >= autoMultiplierCost){
             shards -= autoMultiplierCost;
             numAutoMultiplier += 1;
-            autoMultiplierCost += 15;
+            autoMultiplierCost += 30;
             updateAutoClicker();
             $("#autoMultiplier").empty().text(autoMultiplierCost);
         }
-    }}
-];
+    }},
 
+    {itemName: "Atk Increase", initialCost: 30, ID: "atkIncrease", effect: function(){
+        if (shards >= atkIncreaseCost){
+            shards -= atkIncreaseCost;
+            atk += 1;
+            atkIncreaseCost += 15;
+            updateProwess();
+            $("#atkIncrease").empty().text(atkIncreaseCost);
+        }
+    }},
+
+    {itemName: "Def Increase", initialCost: 30, ID: "defIncrease", effect: function(){
+        if (shards >= defIncreaseCost){
+            shards -= defIncreaseCost;
+            def += 1;
+            defIncreaseCost += 15;
+            updateProwess();
+
+            $("#defIncrease").empty().text(defIncreaseCost);
+        }
+    }},
+
+    {itemName: "Health Increase", initialCost: 50, ID: "healthIncrease", effect: function(){
+        if (shards >= healthIncreaseCost){
+            shards -= healthIncreaseCost;
+            maxHealth += 5;
+            if (!inCombat){
+                playerHealth = maxHealth;
+            }
+            updateHealthBar();
+            healthIncreaseCost += 30;
+            updateProwess();
+
+            $("#healthIncrease").empty().text(healthIncreaseCost);
+        }
+    }},
+
+    {itemName: "Crit Rate Increase", initialCost: 100, ID: "critRateIncrease", effect: function(){
+        if (shards >= critRateIncreaseCost){
+            shards -= critRateIncreaseCost;
+            critChance += 0.05;
+            critRateIncreaseCost += 150;
+            $("#critRateIncrease").empty().text(critRateIncreaseCost);
+            updateProwess();
+            if (critChance >= 1){
+                $('#Button').prop('disabled', true);
+            }
+        }
+    }},
+
+    {itemName: "Crit Damage Increase", initialCost: 200, ID: "critDamageIncrease", effect: function(){
+        if (shards >= critDamageIncreaseCost){
+            shards -= critDamageIncreaseCost;
+            critDamage += 0.05;
+            critDamageIncreaseCost += 100;
+            updateProwess();
+            $("#critDamageIncrease").empty().text(critDamageIncreaseCost);
+        }
+    }},
+];
 
 //hides things that need to be hidden on page load
 $( () => {

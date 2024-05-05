@@ -96,6 +96,7 @@ button{
 #enemyName{
     font-size: large;
     font-weight: 500;
+    height: 40px;
 }
 
 #flavorText{
