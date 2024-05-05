@@ -1,4 +1,4 @@
-let shards = 10000;
+let shards = 0;
 
 let buttonHidden = true;
 let statsTabHidden = true;
@@ -100,7 +100,7 @@ let autoMultiplierCost = 30;
 
 //combat things
 let atkIncreaseCost = 30;
-let defIncreaseCost = 30;
+let defIncreaseCost = 50;
 let critRateIncreaseCost = 100;
 let critDamageIncreaseCost = 200;
 let healthIncreaseCost = 50;
@@ -152,18 +152,18 @@ const shopItems = [
             shards -= atkIncreaseCost;
             atk += 1;
             atkIncreaseCost += 15;
-            updateProwess();
+            //updateProwess();
             updateStats();
             $("#atkIncrease").empty().text(atkIncreaseCost);
         }
     }},
 
-    {itemName: "Def Increase", initialCost: 30, ID: "defIncrease", effect: function(){
+    {itemName: "Def Increase", initialCost: 50, ID: "defIncrease", effect: function(){
         if (shards >= defIncreaseCost){
             shards -= defIncreaseCost;
             def += 1;
-            defIncreaseCost += 15;
-            updateProwess();
+            defIncreaseCost += 25;
+            //updateProwess();
             updateStats();
             $("#defIncrease").empty().text(defIncreaseCost);
         }
@@ -172,13 +172,13 @@ const shopItems = [
     {itemName: "Health Increase", initialCost: 50, ID: "healthIncrease", effect: function(){
         if (shards >= healthIncreaseCost){
             shards -= healthIncreaseCost;
-            maxHealth += 5;
+            maxHealth += 10;
             if (!inCombat){
                 playerHealth = maxHealth;
             }
             updateHealthBar();
             healthIncreaseCost += 30;
-            updateProwess();
+            //updateProwess();
             $("#healthIncrease").empty().text(healthIncreaseCost);
         }
     }},
@@ -189,9 +189,9 @@ const shopItems = [
             critChance += 0.05;
             critRateIncreaseCost += 150;
             $("#critRateIncrease").empty().text(critRateIncreaseCost);
-            updateProwess();
+            //updateProwess();
             if (critChance >= 1){
-                $('#Button').prop('disabled', true);
+                $('#critRateIncrease').prop('disabled', true);
             }
             updateStats();
         }
@@ -202,7 +202,7 @@ const shopItems = [
             shards -= critDamageIncreaseCost;
             critDamage += 0.10;
             critDamageIncreaseCost += 100;
-            updateProwess();
+            //updateProwess();
             updateStats();
             $("#critDamageIncrease").empty().text(critDamageIncreaseCost);
         }
@@ -286,6 +286,6 @@ function updateStats(){
     $("#combatStats").empty();
     $("#combatStats").append(`<tr><td>ATK: ${atk}</td></tr>`);
     $("#combatStats").append(`<tr><td>DEF: ${def}</td></tr>`);
-    $("#combatStats").append(`<tr><td>CRIT Rate: ${critChance * 100}%</td></tr>`);
+    $("#combatStats").append(`<tr><td>CRIT Rate: ${Math.round(critChance * 100)}%</td></tr>`);
     $("#combatStats").append(`<tr><td>CRIT Damage: ${Math.round(critDamage * 100)}%</td></tr>`);
 }

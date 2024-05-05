@@ -29,82 +29,82 @@ const enemies = [
         victoryText: "The zombie collapses to the ground, motionless once again.",
         lossText: "You join the zombie in its undead...ness."
     },
-    {enemyName: "Crazed Cultist", atk: 15, health: 160,
+    {enemyName: "Crazed Cultist", atk: 15, health: 100,
         description: "A fanatics wielding a sacrificial dagger and dark magic.",
         victoryText: "The cultist falls to the ground, defeated.",
         lossText: "The cultist doesn't even deem you a worthy sacrifice."
     },
-    {enemyName: "Dire Wolf", atk: 17, health: 200,
+    {enemyName: "Dire Wolf", atk: 17, health: 125,
         description: "Larger and more aggressive than an ordinary wolf.",
         victoryText: "The wolf lets out a final howl before collapsing.",
         lossText: "The wolf overwhelms you with their ferocity."
     },
-    {enemyName: "Swamp Slime", atk: 21, health: 248,
+    {enemyName: "Swamp Slime", atk: 21, health: 130,
         description: "An large, ooze-like creature lurking in murky waters, corroding anything it touches.",
         victoryText: "The slime dissolves into a puddle of goo. Gross.",
         lossText: "The slime's toxins prove to be too much."
     },
-    {enemyName: "Bandit Thug", atk: 28, health: 235,
+    {enemyName: "Bandit Thug", atk: 28, health: 155,
         description: "An outlaw skilled in melee combat and ambush tactics.",
         victoryText: "The bandit flees, dropping some loot behind him.",
         lossText: "Miraculously, you didn't get robbed. Ouch, though."
     },
-    {enemyName: "Giant Spiderling", atk: 31, health: 320,
+    {enemyName: "Giant Spiderling", atk: 31, health: 170,
         description: "A venomous spider, child of the Broodmother.",
         victoryText: "The arachnid twitches and stops moving.",
         lossText: "The spider's aggressive attacks made you into its prey."
     },
-    {enemyName: "Orc Warlord", atk: 40, health: 450,
+    {enemyName: "Orc Warlord", atk: 35, health: 190,
         description: "A fierce warrior leading an army, armed with massive axes and plate armor.",
         victoryText: "The warlord falls to his knees in respect as his minions scatter.",
         lossText: "The overwhelming strength of the orc crushes you."
     },
-    {enemyName: "Lich Sorcerer", atk: 50, health: 500,
+    {enemyName: "Lich Sorcerer", atk: 43, health: 210,
         description: "A powerful necromancer who has achieved undeath, casting devastating spells.",
         victoryText: "The lich's phylactery shatters, ending its dark reign.",
         lossText: "You are consumed by sorcerer's dark magic."
     },
-    {enemyName: "Broodmother", atk: 64, health: 730,
+    {enemyName: "Broodmother", atk: 56, health: 225,
         description: "A colossal spider that sees you as nothing more than an inconvenience.",
         victoryText: "It underestimated your ability.",
         lossText: "You're not even a snack."
     },
-    {enemyName: "Demon Lord", atk: 86, health: 920,
+    {enemyName: "Demon Lord", atk: 52, health: 250,
         description: "An infernal entity commanding legions of lesser demons, capable of corrupting souls.",
         victoryText: "The Demon Lord's essence fades into the abyss, freeing the land from its tyranny.",
         lossText: "Your soul is torn apart by the malevolent presence of the Demon Lord."
     },
-    {enemyName: "Wyvern", atk: 120, health: 1100,
+    {enemyName: "Wyvern", atk: 62, health: 270,
         description: "A winged reptiles resembling a dragons, known for its agility and lightning-fast strikes.",
         victoryText: "The Wyvern crashes to the ground, defeated, its wings shattered.",
         lossText: "The Wyvern's speed overwhelms your defenses."
     },
-    {enemyName: "Elder Treant", atk: 110, health: 1700,
+    {enemyName: "Elder Treant", atk: 68, health: 290,
         description: "An ancient sentient tree with immense strength and control over plant life.",
         victoryText: "The Elder Treant returns to the earth, its ancient spirit at peace.",
         lossText: "The Elder Treant's roots entangle you, drawing you into the earth."
     },
-    {enemyName: "Golem Guardian", atk: 89, health: 2000,
+    {enemyName: "Golem Guardian", atk: 75, health: 300,
         description: "Constructs of stone or metal, nearly invulnerable to conventional weapons.",
         victoryText: "The Golem Guardian collapses into a pile of rubble, its purpose fulfilled.",
         lossText: "Your attacks barely scratch the surface of the Golem Guardian's impenetrable armor."
     },
-    {enemyName: "Ancient Dragon", atk: 122, health: 2300,
+    {enemyName: "Ancient Dragon", atk: 85, health: 300,
         description: "A majestic and fearsome beast with mastery over fire and ice.",
         victoryText: "The Ancient Dragon roars one last time before its collapse shakes the earth.",
         lossText: "The scorching flames and biting cold consume you."
     },
-    {enemyName: "Vampire Lord", atk: 142, health: 1980,
+    {enemyName: "Vampire Lord", atk: 89, health: 310,
         description: "A cunning and charismatic undead aristocrat, adept in both combat and manipulation.",
         victoryText: "The Vampire Lord's reign of terror comes to an end as it crumbles to dust.",
         lossText: "You are drained of your life essence by the Vampire Lord's unholy powers."
     },
-    {enemyName: "Elemental Titan", atk: 149, health: 2500,
+    {enemyName: "Elemental Titan", atk: 100, health: 315,
         description: "A massive being embodying the raw forces of nature, difficult to defeat.",
         victoryText: "The Elemental Titan disperses into the elements, restoring balance to the world.",
         lossText: "You are crushed under the weight of the giant's elemental fury."
     },
-    {enemyName: "Behemoth", atk: 200, health: 3400,
+    {enemyName: "Behemoth", atk: 100, health: 400,
         description: "A gigantic creature roaming remote wilderness areas, causing widespread destruction.",
         victoryText: "The Behemoth falls to the ground with a mighty roar, its rampage ended.",
         lossText: "Your efforts to stop the Behemoth are futile against its immense power."
@@ -124,7 +124,7 @@ function updateProwess(){
     combatProwess = ((critChance * critDamage) * atk + atk) + (maxHealth/10) + def;
     console.log(combatProwess);
 }
-updateProwess();
+//updateProwess();
 
 function updateHealthBar() {
     if (playerHealth < 0){
@@ -159,7 +159,7 @@ function initiateCombat(){
     }
     inCombat = true;
     //selecting enemy
-    enemyRNG = Math.round((combatProwess/4 - 2) + (Math.random() * 4) - 2);
+    enemyRNG = Math.round(combatProwess + (Math.random() * 4) - 2);
     console.log(enemyRNG);
 
     if (enemyRNG < 0){
@@ -212,7 +212,7 @@ function playerAction(){
     //player feedback
     $("#actionText").text(`You dealt ${damage} damage to the ${thisEnemy.enemyName}.`); 
     if (crit){
-        $("#actionText").prepend("Critical! ");
+        $("#actionText").prepend("Critical Hit! ");
         $("#actionText").css("font-style", "italic");
         $("#actionText").css("color", "red");
     }
@@ -235,13 +235,28 @@ function enemyAction(){
 
     //calculate damage
     let range = (Math.random() * (thisEnemy.atk * 0.2)) - (thisEnemy.atk * 0.1);
-    let damage = Math.round(thisEnemy.atk + range) - def;
+    let damage = Math.round(thisEnemy.atk + range);
+    let crit = false;
+
+    if (Math.random() < critChance){
+        damage -= def * (critDamage + 1);
+        crit = true;
+    }else{
+        damage -= def;
+    }
+    damage = Math.round(damage);
 
     if (damage > 0){
         playerHealth -= damage;
         $("#actionText").text(`${thisEnemy.enemyName} struck you for ${damage} damage.`); 
     }else{
         $("#actionText").text(`${thisEnemy.enemyName} was too weak to hurt you.`);
+    }
+
+    if (crit){
+        $("#actionText").prepend("Critical Block! ");
+        $("#actionText").css("font-style", "italic");
+        $("#actionText").css("color", "red");
     }
 
     updateHealthBar();
@@ -253,6 +268,7 @@ function enemyAction(){
 //end combat
 function victory(){
     inCombat = false;
+    combatProwess += 0.25;
     clearInterval(fightInterval);
 
     //random drops
@@ -316,6 +332,9 @@ function victory(){
 
 function defeat(){
     inCombat = false;
+    if (combatProwess > 0){
+        combatProwess -= 0.25;
+    }
     clearInterval(fightInterval);
     $("#flavorText").text(thisEnemy.lossText);
     setTimeout(() =>{
