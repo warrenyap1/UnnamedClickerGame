@@ -92,3 +92,13 @@ button{
     padding: auto;
     margin-top: 10px;
 }
+
+#enemyName{
+    font-size: large;
+    font-weight: 500;
+}
+
+#flavorText{
+    font-size: medium;
+    height: 60px;
+}

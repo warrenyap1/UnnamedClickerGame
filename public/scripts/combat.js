@@ -4,128 +4,120 @@ const enemies = [
         victoryText: "The tree topples from your mighty blows.",
         lossText: "????????"
     },
-    {enemyName: "Giant Rat", atk: 5, health: 30,
+    {enemyName: "Giant Rat", atk: 8, health: 30,
         description: "A rat infesting dungeons and sewers.",
         victoryText: "The grotesque thing scurries off.",
         lossText: "Seems a rodent was too much for you."
     },
-    {enemyName: "Goblin Grunt", atk: 6, health: 20,
+    {enemyName: "Goblin Grunt", atk: 10, health: 20,
         description: "A small, agile creature armed with a crude dagger.",
         victoryText: "The goblin drops its weapon and begs for your mercy.",
         lossText: "You were no match for the goblin's swift strikes."
     },
-    {enemyName: "Dark Imp", atk: 7, health: 15,
+    {enemyName: "Dark Imp", atk: 13, health: 15,
         description: "A mischievous creatures casting minor curses and hexes.",
         victoryText: "The imp dissipates into a puff of smoke.",
         lossText: "The imp cackles at your loss."
     },
-    {enemyName: "Skeleton Minion", atk: 7, health: 25,
+    {enemyName: "Skeleton Minion", atk: 10, health: 25,
         description: "Undead warriors armed with rusty swords and shields.",
         victoryText: "It collapses into a heap of bones. You wonder what was holding it together.",
         lossText: "You just got boned."
     },
-    {enemyName: "Zombie", atk: 6, health: 50,
+    {enemyName: "Zombie", atk: 8, health: 50,
         description: "Mindless undead, slow but sturdy and relentless.",
         victoryText: "The zombie collapses to the ground, motionless once again.",
         lossText: "You join the zombie in its undead...ness."
     },
-    {enemyName: "Crazed Cultist", atk: 8, health: 100,
+    {enemyName: "Crazed Cultist", atk: 15, health: 100,
         description: "A fanatics wielding a sacrificial dagger and dark magic.",
         victoryText: "The cultist falls to the ground, defeated.",
         lossText: "The cultist doesn't even deem you a worthy sacrifice."
     },
-    {enemyName: "Dire Wolf", atk: 9, health: 110,
+    {enemyName: "Dire Wolf", atk: 17, health: 110,
         description: "Larger and more aggressive than an ordinary wolf.",
         victoryText: "The wolf lets out a final howl before collapsing.",
         lossText: "The wolf overwhelms you with their ferocity."
     },
-    {enemyName: "Swamp Slime", atk: 7, health: 170,
+    {enemyName: "Swamp Slime", atk: 21, health: 170,
         description: "An large, ooze-like creature lurking in murky waters, corroding anything it touches.",
         victoryText: "The slime dissolves into a puddle of goo. Gross.",
         lossText: "The slime's toxins prove to be too much."
     },
-    {enemyName: "Bandit Thug", atk: 8, health: 180,
+    {enemyName: "Bandit Thug", atk: 28, health: 180,
         description: "An outlaw skilled in melee combat and ambush tactics.",
         victoryText: "The bandit flees, dropping some loot behind him.",
         lossText: "Miraculously, you didn't get robbed. Ouch, though."
     },
-    {enemyName: "Giant Spiderling", atk: 10, health: 200,
+    {enemyName: "Giant Spiderling", atk: 31, health: 200,
         description: "A venomous spider, child of the Broodmother.",
         victoryText: "The arachnid twitches and stops moving.",
         lossText: "The spider's aggressive attacks made you into its prey."
     },
-    {enemyName: "Orc Warlord", atk: 20, health: 300,
+    {enemyName: "Orc Warlord", atk: 40, health: 300,
         description: "A fierce warrior leading an army, armed with massive axes and plate armor.",
         victoryText: "The warlord falls to his knees in respect as his minions scatter.",
         lossText: "The overwhelming strength of the orc crushes you."
     },
-    {enemyName: "Lich Sorcerer", atk: 30, health: 350,
+    {enemyName: "Lich Sorcerer", atk: 50, health: 350,
         description: "A powerful necromancer who has achieved undeath, casting devastating spells.",
         victoryText: "The lich's phylactery shatters, ending its dark reign.",
         lossText: "You are consumed by sorcerer's dark magic."
     },
-    {enemyName: "Broodmother", atk: 40, health: 300,
+    {enemyName: "Broodmother", atk: 64, health: 300,
         description: "A colossal spider that sees you as nothing more than an inconvenience.",
         victoryText: "It underestimated your ability.",
         lossText: "You're not even a snack."
     },
-    {enemyName: "Demon Lord", atk: 35, health: 400,
+    {enemyName: "Demon Lord", atk: 86, health: 400,
         description: "An infernal entity commanding legions of lesser demons, capable of corrupting souls.",
         victoryText: "The Demon Lord's essence fades into the abyss, freeing the land from its tyranny.",
         lossText: "Your soul is torn apart by the malevolent presence of the Demon Lord."
     },
-    {enemyName: "Wyvern", atk: 28, health: 450,
+    {enemyName: "Wyvern", atk: 120, health: 450,
         description: "A winged reptiles resembling a dragons, known for its agility and lightning-fast strikes.",
         victoryText: "The Wyvern crashes to the ground, defeated, its wings shattered.",
         lossText: "The Wyvern's speed overwhelms your defenses."
     },
-    {enemyName: "Elder Treant", atk: 35, health: 600,
+    {enemyName: "Elder Treant", atk: 110, health: 600,
         description: "An ancient sentient tree with immense strength and control over plant life.",
         victoryText: "The Elder Treant returns to the earth, its ancient spirit at peace.",
         lossText: "The Elder Treant's roots entangle you, drawing you into the earth."
     },
-    {enemyName: "Golem Guardian", atk: 35, health: 600,
+    {enemyName: "Golem Guardian", atk: 89, health: 600,
         description: "Constructs of stone or metal, nearly invulnerable to conventional weapons.",
         victoryText: "The Golem Guardian collapses into a pile of rubble, its purpose fulfilled.",
         lossText: "Your attacks barely scratch the surface of the Golem Guardian's impenetrable armor."
     },
-    {enemyName: "Ancient Dragon", atk: 50, health: 500,
+    {enemyName: "Ancient Dragon", atk: 122, health: 500,
         description: "A majestic and fearsome beast with mastery over fire and ice.",
         victoryText: "The Ancient Dragon roars one last time before its collapse shakes the earth.",
         lossText: "The scorching flames and biting cold consume you."
     },
-    {enemyName: "Vampire Lord", atk: 60, health: 600,
+    {enemyName: "Vampire Lord", atk: 142, health: 600,
         description: "A cunning and charismatic undead aristocrat, adept in both combat and manipulation.",
         victoryText: "The Vampire Lord's reign of terror comes to an end as it crumbles to dust.",
         lossText: "You are drained of your life essence by the Vampire Lord's unholy powers."
     },
-    {enemyName: "Elemental Titan", atk: 70, health: 800,
+    {enemyName: "Elemental Titan", atk: 149, health: 800,
         description: "A massive being embodying the raw forces of nature, difficult to defeat.",
         victoryText: "The Elemental Titan disperses into the elements, restoring balance to the world.",
         lossText: "You are crushed under the weight of the giant's elemental fury."
     },
-    {enemyName: "Behemoth", atk: 100, health: 1000,
+    {enemyName: "Behemoth", atk: 200, health: 1000,
         description: "A gigantic creature roaming remote wilderness areas, causing widespread destruction.",
         victoryText: "The Behemoth falls to the ground with a mighty roar, its rampage ended.",
         lossText: "Your efforts to stop the Behemoth are futile against its immense power."
     }
 ];
 
-//health things
-let maxHealth = 40;
-let playerHealth = 40;
-let atk = 10;
-let def = 5;
+//player stats
+let maxHealth = 20;
+let playerHealth = 20;
+let atk = 3;
+let def = 3;
 let critChance = 0.05;
 let critDamage = 0.50;
-
-
-maxHealth = 300;
-
-atk = 50;
-def = 50;
- critChance = 0.60;
- critDamage = 1.5;
 
 let combatProwess = 0;
 function updateProwess(){
@@ -139,11 +131,27 @@ function updateHealthBar() {
     $("#healthbarFill").css("width", playerHealth/maxHealth * 100 + "%");
 }
 
+//enemy stats
 let enemyATK;
 let enemyMaxHealth;
 let enemyCurrHealth;
 let thisEnemy;
+
+function updateEnemyHealth(){
+    if (enemyCurrHealth < 0){
+        $("#enemyHealth").text(`0/${enemyMaxHealth}`);
+    }else{
+        $("#enemyHealth").text(`${enemyCurrHealth}/${enemyMaxHealth}`);
+    }
+}
+
+let fightInterval;
+let inCombat = false;
 function initiateCombat(){
+    if (inCombat){
+        return;
+    }
+    inCombat = true;
     //selecting enemy
     let enemyRNG = Math.floor((combatProwess - 15)/12 + (Math.random() * 4) - 2);
     console.log(enemyRNG);
@@ -162,19 +170,25 @@ function initiateCombat(){
     enemyMaxHealth = thisEnemy.health;
     enemyCurrHealth = thisEnemy.health;
 
-    $("#feedText").text(thisEnemy.description);
+    $("#flavorText").text(thisEnemy.description);
     $("#enemyName").text(thisEnemy.enemyName);
-    $("#enemyHealth").text(`${enemyCurrHealth}/${enemyMaxHealth}`)
+    $("#enemyHealth").text(`${enemyCurrHealth}/${enemyMaxHealth}`);
 
     //the fight
-    let fight = setInterval(() => {
+    fightInterval = setInterval(() => {
         playerAction();
         setTimeout(enemyAction, 1000);
     }, 2000);
 }
 
 function playerAction(){
-    let range = Math.round(Math.random() * (atk * 0.2)) - (atk * 0.1);
+    //reset text style
+    $("#actionText").css("font-style", "normal");
+    $("#actionText").css("color", "black");
+    $("#actionText").css("text-align", "left");
+
+    //calculate damage
+    let range = (Math.random() * (atk * 0.2)) - (atk * 0.1);
     let damage = atk + range;
     let crit = false;
 
@@ -182,18 +196,82 @@ function playerAction(){
         damage = damage * (critDamage + 1);
         crit = true;
     }
-    damage= Math.round(damage);
+    damage = Math.round(damage);
 
     //player feedback
     $("#actionText").text(`You dealt ${damage} damage to the ${thisEnemy.enemyName}.`); 
     if (crit){
-        $("#actionText").append(" Critical!");
-        $("#actionText").css("font-style: italic");
-        $("#actionText").css("color: red");
+        $("#actionText").prepend("Critical! ");
+        $("#actionText").css("font-style", "italic");
+        $("#actionText").css("color", "red");
+    }
+    enemyCurrHealth -= damage;
+    updateEnemyHealth();
+    if(enemyCurrHealth <= 0){
+        victory();
     }
 }
 
 function enemyAction(){
+    //reset text style
+    $("#actionText").css("font-style", "normal");
+    $("#actionText").css("color", "black");
+    $("#actionText").css("text-align", "right");
+
+
+    //calculate damage
+    let range = (Math.random() * (thisEnemy.atk * 0.2)) - (thisEnemy.atk * 0.1);
+    let damage = Math.round(thisEnemy.atk + range) - def;
+
+    if (damage > 0){
+        playerHealth -= damage;
+        $("#actionText").text(`${thisEnemy.enemyName} struck you for ${damage} damage.`); 
+    }else{
+        $("#actionText").text(`${thisEnemy.enemyName} was too weak to hurt you.`);
+    }
+
     updateHealthBar();
+    if(playerHealth <= 0){
+        defeat();
+    }
 }
 
+//end combat
+function victory(){
+    
+    clearInterval(fightInterval);
+
+    //reward
+    let loot = Math.random();
+
+    $("#flavorText").text(thisEnemy.victoryText);
+
+    let range = (Math.random() * (thisEnemy.health * 0.5)) - (thisEnemy.health * 0.25);
+    let shardReward = Math.round(thisEnemy.health + range);
+
+    setTimeout(() =>{
+        //reset style 
+        $("#actionText").css("font-style", "normal");
+        $("#actionText").css("color", "black");
+        $("#actionText").css("text-align", "left");
+
+        playerHealth = maxHealth;
+        updateHealthBar();
+        inCombat = false;
+        $("#actionText").text(`You won ${shardReward} shards.`);
+        shards += shardReward;
+    }, 1100);
+
+
+}
+
+function defeat(){
+    setTimeout(() =>{
+        playerHealth = maxHealth;
+        updateHealthBar();
+        inCombat = false;
+        $("#actionText").clear();
+    }, 2000);
+    clearInterval(fightInterval);
+    $("#flavorText").text(thisEnemy.lossText);
+}

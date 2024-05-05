@@ -1,4 +1,4 @@
-let count = 10000;
+let shards = 10000;
 
 let buttonHidden = true;
 
@@ -64,15 +64,15 @@ let autoMultiplierCost = 30;
 function updateAutoClicker(){
     clearInterval(autoClickerInterval);
     autoClickerInterval = setInterval(() => {
-        count += numAutoClickers;
+        shards += numAutoClickers;
     }, 10000 / (numAutoMultiplier + 1));
 }
 
 //list of shop items
 const shopItems = [
     {itemName: "Click Multiplier", initialCost: 5, ID: "clickMutiplier", effect: function(){
-        if (count >= clickMutiplierCost){
-            count -= clickMutiplierCost;
+        if (shards >= clickMutiplierCost){
+            shards -= clickMutiplierCost;
             numClickMutipliers += 1;
             clickMutiplierCost += 5;
             $("#clickMutiplier").empty().text(clickMutiplierCost);
@@ -80,8 +80,8 @@ const shopItems = [
     }},
 
     {itemName: "Auto clicker", initialCost: 5, ID: "autoClicker", effect: function(){
-        if (count >= autoClickerCost){
-            count -= autoClickerCost;
+        if (shards >= autoClickerCost){
+            shards -= autoClickerCost;
             numAutoClickers += 1;
             autoClickerCost += 5;
             updateAutoClicker();
@@ -91,8 +91,8 @@ const shopItems = [
     }},
 
     {itemName: "Auto Multiplier", initialCost: 30, ID: "autoMultiplier", effect: function(){
-        if (count >= autoMultiplierCost){
-            count -= autoMultiplierCost;
+        if (shards >= autoMultiplierCost){
+            shards -= autoMultiplierCost;
             numAutoMultiplier += 1;
             autoMultiplierCost += 15;
             updateAutoClicker();
@@ -109,13 +109,13 @@ $( () => {
 });
 
 $("#mainClick").on("click", () => {
-    count += numClickMutipliers;
+    shards += numClickMutipliers;
 });
 
 
 //runs once when 
 function showButton(){
-    if (count >= 5){
+    if (shards >= 5){
         $("#uiButtonText").text(uiArray[0].text);
         $("#uiButton").css("display", "block");
         $("#uiButton").text(uiArray[0].cost); 
@@ -125,11 +125,11 @@ function showButton(){
 
 $("#uiButton").on("click", () => {
     let cost = uiArray[uiProgress].cost;
-    if (count >= cost){
+    if (shards >= cost){
         
         //operations related to this increment
         uiArray[uiProgress].effect();
-        count -= cost;
+        shards -= cost;
         $("#feedText").text(uiArray[uiProgress].replyText + "\n");
 
         //updating text for next increment
@@ -148,7 +148,7 @@ $("#uiButton").on("click", () => {
 
 //update count ten times per second
 const updateCount = setInterval(() => {
-    $("#number").empty().text("Thingies: " + count);
+    $("#number").empty().text("Shards: " + shards);
     if (buttonHidden){
         showButton();
     }
