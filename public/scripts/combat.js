@@ -127,8 +127,12 @@ function updateProwess(){
 updateProwess();
 
 function updateHealthBar() {
-    $("#healthbarText").text(`${playerHealth}/${maxHealth}`)
-    $("#healthbarFill").css("width", playerHealth/maxHealth * 100 + "%");
+    if (playerHealth < 0){
+        $("#playerHealthbarText").text(`0/${maxHealth}`);
+    }else{
+        $("#playerHealthbarText").text(`${playerHealth}/${maxHealth}`);
+    }
+    $("#playerHealthbarFill").css("width", playerHealth/maxHealth * 100 + "%");
 }
 
 //enemy stats
@@ -139,10 +143,11 @@ let thisEnemy;
 
 function updateEnemyHealth(){
     if (enemyCurrHealth < 0){
-        $("#enemyHealth").text(`0/${enemyMaxHealth}`);
+        $("#enemyHealthbarText").text(`0/${enemyMaxHealth}`);
     }else{
-        $("#enemyHealth").text(`${enemyCurrHealth}/${enemyMaxHealth}`);
+        $("#enemyHealthbarText").text(`${enemyCurrHealth}/${enemyMaxHealth}`);
     }
+    $("#enemyHealthbarFill").css("width", enemyCurrHealth/enemyMaxHealth * 100 + "%");
 }
 
 let fightInterval;
@@ -169,6 +174,7 @@ function initiateCombat(){
     enemyATK = thisEnemy.atk;
     enemyMaxHealth = thisEnemy.health;
     enemyCurrHealth = thisEnemy.health;
+    updateEnemyHealth();
 
     $("#flavorText").text(thisEnemy.description);
     $("#enemyName").text(thisEnemy.enemyName);
@@ -182,6 +188,10 @@ function initiateCombat(){
 }
 
 function playerAction(){
+    if (!inCombat){
+        return;
+    }
+
     //reset text style
     $("#actionText").css("font-style", "normal");
     $("#actionText").css("color", "black");
@@ -213,6 +223,10 @@ function playerAction(){
 }
 
 function enemyAction(){
+    if (!inCombat){
+        return;
+    }
+    
     //reset text style
     $("#actionText").css("font-style", "normal");
     $("#actionText").css("color", "black");
@@ -238,7 +252,7 @@ function enemyAction(){
 
 //end combat
 function victory(){
-    
+    inCombat = false;
     clearInterval(fightInterval);
 
     //reward
@@ -257,7 +271,7 @@ function victory(){
 
         playerHealth = maxHealth;
         updateHealthBar();
-        inCombat = false;
+
         $("#actionText").text(`You won ${shardReward} shards.`);
         shards += shardReward;
     }, 1100);
@@ -266,12 +280,14 @@ function victory(){
 }
 
 function defeat(){
+    inCombat = false;
+    clearInterval(fightInterval);
+    $("#flavorText").text(thisEnemy.lossText);
     setTimeout(() =>{
         playerHealth = maxHealth;
         updateHealthBar();
-        inCombat = false;
+
         $("#actionText").clear();
     }, 2000);
-    clearInterval(fightInterval);
-    $("#flavorText").text(thisEnemy.lossText);
+
 }

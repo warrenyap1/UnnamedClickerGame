@@ -30,7 +30,8 @@ const uiArray = [
 
     //adds health bar
     {text: "It... doesn't do anything.", cost: 20, replyText: "Oops, wrong one.", effect(){
-        $("#healthbar").css("display", "block");
+        $(".healthbar").css("display", "block");
+        
         updateHealthBar();
     }},
 
@@ -105,7 +106,7 @@ const shopItems = [
 //hides things that need to be hidden on page load
 $( () => {
     $("#uiButton").css("display", "none");
-    $("#healthbar").css("display", "none");
+    $(".healthbar").css("display", "none");
 });
 
 $("#mainClick").on("click", () => {
@@ -137,7 +138,7 @@ $("#uiButton").on("click", () => {
         let next = uiArray[uiProgress];
         if (next != null){
             $("#uiButtonText").text(uiArray[uiProgress].text);
-            $("#uiButton")[0].style.display = "block";
+            $("#uiButton").css("display", "block");
             $("#uiButton").text(uiArray[uiProgress].cost); 
         }else{
             $("#uiButtonText").css("display", "none");
