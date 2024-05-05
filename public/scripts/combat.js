@@ -116,7 +116,7 @@ let maxHealth = 20;
 let playerHealth = 20;
 let atk = 3;
 let def = 3;
-let critChance = 0.05;
+let critChance = 0.00;
 let critDamage = 0.20;
 
 let combatProwess = 0;

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>something idk</title>
+    <title>some clicker lol</title>
     <link rel="stylesheet" href="styles/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,36 +12,38 @@
 </head>
 
 <body>
-    <div id="clicker">
-        <div id="number">
-            Thingies:
-        </div> 
-        <div id="buttons">
-            <button type="button" id="mainClick">Click</button>
-            <div style="display: flex; align-items: center;"><div id="uiButtonText" style="margin-right: 5px;"></div> <button type="button" id="uiButton"></button></div>
-        </div>
-    </div>
-
-    <div id="mainFeed">
-        <div id="feedText"></div>
-        <div id="enemy">
-            <div id="enemyName"></div>
-            <div id="flavorText"></div>
-            <div id="enemyHealthbar" class="healthbar">
-                <div id="enemyHealthbarFill" class="healthbarFill"></div>
-                <div id="enemyHealthbarText" class="healthbarText"></div>
+    <div id="mainThree">
+        <div id="clicker">
+            <div id="number">
+                Thingies:
+            </div> 
+            <div id="buttons">
+                <button type="button" id="mainClick">Click</button>
+                <div style="display: flex; align-items: center;"><div id="uiButtonText" style="margin-right: 5px;"></div> <button type="button" id="uiButton"></button></div>
             </div>
-            <div id="actionText"></div>
         </div>
-        <div id="playerHealthbar" class="healthbar">
-            <div id="playerHealthbarFill" class="healthbarFill"></div>
-            <div id="playerHealthbarText" class="healthbarText"></div>
+        <div id="mainFeed">
+            <div id="feedText"></div>
+            <div id="enemy">
+                <div id="enemyName"></div>
+                <div id="flavorText"></div>
+                <div id="enemyHealthbar" class="healthbar">
+                    <div id="enemyHealthbarFill" class="healthbarFill"></div>
+                    <div id="enemyHealthbarText" class="healthbarText"></div>
+                </div>
+                <div id="actionText"></div>
+            </div>
+            <div id="playerHealthbar" class="healthbar">
+                <div id="playerHealthbarFill" class="healthbarFill"></div>
+                <div id="playerHealthbarText" class="healthbarText"></div>
+            </div>
+        </div>
+        <div id="shopTab">
+            <h2 id="shopTitle"></h2>
+            <table id="shopTable"></table>
         </div>
     </div>
-    <div id="shopTab">
-        <h2 id="shopTitle"></h2>
-        <table id="shopTable"></table>
-    </div>
+    <div id="statsTab"></div>
     
     <script src="scripts/jquery.min.js" crossorigin="anonymous"></script>
     <script src="scripts/script.js"></script>

@@ -52,13 +52,34 @@ const uiArray = [
         populateShop(3);
     }},
 
-    {text: "That's it?", cost: 70, replyText: "Jeez, give me a second!", effect(){
+    {text: "That's it?", cost: 80, replyText: "Jeez, give me a second!", effect(){
         populateShop(4);
     }},
 
-    {text: "That's better.", cost: 70, replyText: "Nice to see I'm being appreciated.", effect(){
+    {text: "That's better.", cost: 100, replyText: "Nice to see I'm being appreciated.", effect(){
+        $("body").css("background-color", "rgb(211, 211, 211)");
+        $("#clicker").css("background-color", "white");
+        $("#mainFeed").css("background-color", "white");
+        $("#shopTab").css("background-color", "white");
+    }},
+
+    {text: "So what's left?", cost: 400, replyText: "But wait there's more", effect(){
         populateShop(5);
-    }}
+    }},
+
+    {text: "Critting's a thing?", cost: 800, replyText: "Sure is now.", effect(){
+        populateShop(6);
+    }},
+
+    {text: "Nice.", cost: 800, replyText: "Yep. Here, take more of it", effect(){
+        populateShop(7);
+    }},
+
+    {text: "The button's still there.", cost: 1500, replyText: "This is the last thing - a stats tab. Have fun!", effect(){
+        $("#statsTab").css("display", "block");
+        $("#statsTab").css("background-color", "white");
+        $("#statsTab").addClass("borders");
+    }},
 ];
 
 //initial values for shop items
@@ -172,7 +193,7 @@ const shopItems = [
     {itemName: "Crit Damage Increase", initialCost: 200, ID: "critDamageIncrease", effect: function(){
         if (shards >= critDamageIncreaseCost){
             shards -= critDamageIncreaseCost;
-            critDamage += 0.05;
+            critDamage += 0.10;
             critDamageIncreaseCost += 100;
             updateProwess();
             $("#critDamageIncrease").empty().text(critDamageIncreaseCost);
