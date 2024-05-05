@@ -42,6 +42,7 @@ const uiArray = [
     //adds button to fight something
     {text: "Okay...", cost: 30, replyText: "There!", effect(){
         let combatButton = `<div><button type="button" class="postFont" id="combatButton">Fight!</button></div>`
+        $("#enemy").addClass("borders");
         $("#clicker").append(combatButton);
         $("#combatButton").on("click", initiateCombat); //this is defined in combat.js
     }}

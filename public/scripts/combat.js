@@ -139,6 +139,10 @@ function updateHealthBar() {
     $("#healthbarFill").css("width", playerHealth/maxHealth * 100 + "%");
 }
 
+let enemyATK;
+let enemyMaxHealth;
+let enemyCurrHealth;
+let thisEnemy;
 function initiateCombat(){
     //selecting enemy
     let enemyRNG = Math.floor((combatProwess - 15)/12 + (Math.random() * 4) - 2);
@@ -150,37 +154,46 @@ function initiateCombat(){
         enemyRNG = enemies.length - 1 - Math.floor(Math.random() * 3);
     }
 
-    let thisEnemy = enemies[enemyRNG];
+    thisEnemy = enemies[enemyRNG];
     console.log(thisEnemy);
 
     //initial state
-    let currEnemyHealth = thisEnemy.health;
+    enemyATK = thisEnemy.atk;
+    enemyMaxHealth = thisEnemy.health;
+    enemyCurrHealth = thisEnemy.health;
 
     $("#feedText").text(thisEnemy.description);
-    $("#enemyHealth").text(`${currEnemyHealth}/${thisEnemy.health}`)
+    $("#enemyName").text(thisEnemy.enemyName);
+    $("#enemyHealth").text(`${enemyCurrHealth}/${enemyMaxHealth}`)
 
-    while (currEnemyHealth > 0 && playerHealth > 0){
+    //the fight
+    let fight = setInterval(() => {
         playerAction();
-
-        enemyAction();
-    }
-
-    
-}
-
-function enemyAction(){
-
+        setTimeout(enemyAction, 1000);
+    }, 2000);
 }
 
 function playerAction(){
+    let range = Math.round(Math.random() * (atk * 0.2)) - (atk * 0.1);
+    let damage = atk + range;
+    let crit = false;
 
+    if (Math.random() < critChance){
+        damage = damage * (critDamage + 1);
+        crit = true;
+    }
+    damage= Math.round(damage);
+
+    //player feedback
+    $("#actionText").text(`You dealt ${damage} damage to the ${thisEnemy.enemyName}.`); 
+    if (crit){
+        $("#actionText").append(" Critical!");
+        $("#actionText").css("font-style: italic");
+        $("#actionText").css("color: red");
+    }
 }
 
-console.log('First log message');
+function enemyAction(){
+    updateHealthBar();
+}
 
-// 1 second wait
-setTimeout(function(){
-  console.log('Third log message - after 1 second');
-}, 1000);
-
-console.log('Second log message');

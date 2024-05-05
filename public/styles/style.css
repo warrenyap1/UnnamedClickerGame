@@ -57,9 +57,13 @@ button{
     margin-bottom: 5px;
 }
 
+#feedText{
+    height: 80px;
+}
+
 /* combat system things */
 #enemy{
-    height: 650px;
+    height: 550px;
 }
 
 #healthbar{
@@ -69,6 +73,7 @@ button{
     height: 20px;
     font-size: small;
     text-align: center;
+    margin-top: 10px;
 }
 
 #healthbarFill{
@@ -81,4 +86,9 @@ button{
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+}
+
+#enemyHealth{
+    padding: auto;
+    margin-top: 10px;
 }
