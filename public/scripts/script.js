@@ -1,6 +1,7 @@
 let shards = 10000;
 
 let buttonHidden = true;
+let statsTabHidden = true;
 
 let uiProgress = 0;
 const uiArray = [
@@ -76,9 +77,11 @@ const uiArray = [
     }},
 
     {text: "The button's still there.", cost: 1500, replyText: "This is the last thing - a stats tab. Have fun!", effect(){
-        $("#statsTab").css("display", "block");
+        $("#statsTab").css("display", "flex");
         $("#statsTab").css("background-color", "white");
         $("#statsTab").addClass("borders");
+        statsTabHidden = false;
+        updateStats();
     }},
 ];
 
@@ -116,6 +119,7 @@ const shopItems = [
             shards -= clickMutiplierCost;
             numClickMutipliers += 1;
             clickMutiplierCost += 5;
+            updateStats();
             $("#clickMutiplier").empty().text(clickMutiplierCost);
         }
     }},
@@ -126,6 +130,7 @@ const shopItems = [
             numAutoClickers += 1;
             autoClickerCost += 5;
             updateAutoClicker();
+            updateStats();
             $("#autoClicker").empty().text(autoClickerCost);
         }
 
@@ -137,6 +142,7 @@ const shopItems = [
             numAutoMultiplier += 1;
             autoMultiplierCost += 30;
             updateAutoClicker();
+            updateStats();
             $("#autoMultiplier").empty().text(autoMultiplierCost);
         }
     }},
@@ -147,6 +153,7 @@ const shopItems = [
             atk += 1;
             atkIncreaseCost += 15;
             updateProwess();
+            updateStats();
             $("#atkIncrease").empty().text(atkIncreaseCost);
         }
     }},
@@ -157,7 +164,7 @@ const shopItems = [
             def += 1;
             defIncreaseCost += 15;
             updateProwess();
-
+            updateStats();
             $("#defIncrease").empty().text(defIncreaseCost);
         }
     }},
@@ -172,7 +179,6 @@ const shopItems = [
             updateHealthBar();
             healthIncreaseCost += 30;
             updateProwess();
-
             $("#healthIncrease").empty().text(healthIncreaseCost);
         }
     }},
@@ -187,6 +193,7 @@ const shopItems = [
             if (critChance >= 1){
                 $('#Button').prop('disabled', true);
             }
+            updateStats();
         }
     }},
 
@@ -196,6 +203,7 @@ const shopItems = [
             critDamage += 0.10;
             critDamageIncreaseCost += 100;
             updateProwess();
+            updateStats();
             $("#critDamageIncrease").empty().text(critDamageIncreaseCost);
         }
     }},
@@ -263,4 +271,21 @@ function populateShop(item){
 
     //add functionality to button
     $(`#${id}`).on("click", shopItems[item].effect);
+}
+
+function updateStats(){
+    if (statsTabHidden){
+        return;
+    }
+    
+    $("#clickerThings").empty();
+    $("#clickerThings").append(`<tr><td>Click Multiplier: ${numClickMutipliers}</td></tr>`);
+    $("#clickerThings").append(`<tr><td>Auto Clickers: ${numAutoClickers}</td></tr>`);
+    $("#clickerThings").append(`<tr><td>Auto Multiplier: ${numAutoMultiplier} (${(10/(numAutoMultiplier+1)).toFixed(2)} seconds)</td></tr>`);
+
+    $("#combatStats").empty();
+    $("#combatStats").append(`<tr><td>ATK: ${atk}</td></tr>`);
+    $("#combatStats").append(`<tr><td>DEF: ${def}</td></tr>`);
+    $("#combatStats").append(`<tr><td>CRIT Rate: ${critChance * 100}%</td></tr>`);
+    $("#combatStats").append(`<tr><td>CRIT Damage: ${Math.round(critDamage * 100)}%</td></tr>`);
 }

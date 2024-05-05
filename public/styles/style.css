@@ -110,4 +110,11 @@ button{
 #statsTab{
     width: 100%;
     height: 150px;
+    display: flex;
+}
+
+.stats{
+    height: inherit;
+    flex: 1;
+    font-size: medium;
 }
