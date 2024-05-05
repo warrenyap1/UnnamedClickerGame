@@ -1,4 +1,4 @@
-let shards = 0;
+let shards = 100000;
 
 let buttonHidden = true;
 let statsTabHidden = true;
@@ -58,7 +58,8 @@ const uiArray = [
     }},
 
     {text: "That's better.", cost: 100, replyText: "Nice to see I'm being appreciated.", effect(){
-        $("body").css("background-color", "rgb(211, 211, 211)");
+        $("body").css("background-image", "url('images/background.jpg')");
+        $("body").css("background-position", "top");
         $("#clicker").css("background-color", "white");
         $("#mainFeed").css("background-color", "white");
         $("#shopTab").css("background-color", "white");

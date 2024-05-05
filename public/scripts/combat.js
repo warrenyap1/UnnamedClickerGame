@@ -127,10 +127,11 @@ function updateProwess(){
 //updateProwess();
 
 function updateHealthBar() {
+    $("#playerHealthbarText").text("Your health: ");
     if (playerHealth < 0){
-        $("#playerHealthbarText").text(`0/${maxHealth}`);
+        $("#playerHealthbarText").append(`0/${maxHealth}`);
     }else{
-        $("#playerHealthbarText").text(`${playerHealth}/${maxHealth}`);
+        $("#playerHealthbarText").append(`${playerHealth}/${maxHealth}`);
     }
     $("#playerHealthbarFill").css("width", playerHealth/maxHealth * 100 + "%");
 }
@@ -142,10 +143,11 @@ let enemyCurrHealth;
 let thisEnemy;
 
 function updateEnemyHealth(){
+    $("#enemyHealthbarText").text(`${thisEnemy.enemyName} health: `);
     if (enemyCurrHealth < 0){
-        $("#enemyHealthbarText").text(`0/${enemyMaxHealth}`);
+        $("#enemyHealthbarText").append(`0/${enemyMaxHealth}`);
     }else{
-        $("#enemyHealthbarText").text(`${enemyCurrHealth}/${enemyMaxHealth}`);
+        $("#enemyHealthbarText").append(`${enemyCurrHealth}/${enemyMaxHealth}`);
     }
     $("#enemyHealthbarFill").css("width", enemyCurrHealth/enemyMaxHealth * 100 + "%");
 }
@@ -268,7 +270,7 @@ function enemyAction(){
 //end combat
 function victory(){
     inCombat = false;
-    combatProwess += 0.25;
+    combatProwess += 0.5;
     clearInterval(fightInterval);
 
     //random drops
@@ -333,7 +335,7 @@ function victory(){
 function defeat(){
     inCombat = false;
     if (combatProwess > 0){
-        combatProwess -= 0.25;
+        combatProwess -= 0.5;
     }
     clearInterval(fightInterval);
     $("#flavorText").text(thisEnemy.lossText);
