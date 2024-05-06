@@ -1,4 +1,6 @@
-let shards = 100000;
+//Warren Yap way226
+
+let shards = 0;
 
 let buttonHidden = true;
 let statsTabHidden = true;
@@ -97,7 +99,7 @@ let numAutoClickers = 0;
 let numAutoMultiplier = 0;
 let autoClickerInterval = setInterval(() => {}, null);
 let autoClickerCost = 5;
-let autoMultiplierCost = 30;
+let autoMultiplierCost = 100;
 
 //combat things
 let atkIncreaseCost = 30;
