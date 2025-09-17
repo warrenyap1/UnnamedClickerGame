@@ -1,1 +1,1 @@
-Run (npm install) and (node app.js). It turned out I didn't need the server side at all, but that's how I initiated this project.
+Run (npm install) and (node app.js). Runs in localhost:3000 in browser.
